@@ -1,0 +1,9 @@
+<div class="balance-container">
+  <div class="balance-label">Available Balance</div>
+  <div *ngIf="!isLoading" class="balance-amount">
+    {{ formatBalance(balance) }} <span class="currency">DH</span>
+  </div>
+  <div *ngIf="isLoading" class="balance-loading">
+    Loading...
+  </div>
+</div>

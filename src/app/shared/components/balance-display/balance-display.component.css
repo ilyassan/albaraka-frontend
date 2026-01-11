@@ -1,0 +1,41 @@
+.balance-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  padding: 24px;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.balance-label {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.balance-amount {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.currency {
+  font-size: 24px;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.balance-loading {
+  font-size: 20px;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .balance-amount {
+    font-size: 28px;
+  }
+
+  .currency {
+    font-size: 20px;
+  }
+}
