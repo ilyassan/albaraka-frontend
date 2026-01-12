@@ -1,6 +1,9 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
 import { DashboardComponent } from './features/client/dashboard/dashboard.component';
+import { DepositComponent } from './features/client/operations/deposit/deposit.component';
+import { WithdrawalComponent } from './features/client/operations/withdrawal/withdrawal.component';
+import { TransferComponent } from './features/client/operations/transfer/transfer.component';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { UserRole } from './core/models/user.model';
@@ -10,6 +13,21 @@ export const routes: Routes = [
   {
     path: 'client/dashboard',
     component: DashboardComponent,
+    canActivate: [authGuard, roleGuard([UserRole.CLIENT])]
+  },
+  {
+    path: 'client/operations/deposit',
+    component: DepositComponent,
+    canActivate: [authGuard, roleGuard([UserRole.CLIENT])]
+  },
+  {
+    path: 'client/operations/withdrawal',
+    component: WithdrawalComponent,
+    canActivate: [authGuard, roleGuard([UserRole.CLIENT])]
+  },
+  {
+    path: 'client/operations/transfer',
+    component: TransferComponent,
     canActivate: [authGuard, roleGuard([UserRole.CLIENT])]
   },
   { path: '', redirectTo: '/login', pathMatch: 'full' }
