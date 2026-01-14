@@ -1,0 +1,103 @@
+<div class="details-container">
+  <div class="details-header">
+    <h1>Transaction Details</h1>
+    <button class="btn-back" (click)="goBack()">← Back to History</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    Loading transaction details...
+  </div>
+
+  <div *ngIf="!isLoading && !transaction" class="error-message">
+    Transaction not found
+  </div>
+
+  <div *ngIf="!isLoading && transaction" class="details-content">
+    <div class="details-card">
+      <div class="card-header">
+        <h2>Transaction Information</h2>
+        <span [class]="'status-badge ' + getStatusClass(transaction.status)">
+          {{ transaction.status }}
+        </span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Transaction ID:</span>
+          <span class="detail-value">#{{ transaction.id }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Type:</span>
+          <span class="detail-value">
+            <span class="type-badge type-{{ transaction.type.toLowerCase() }}">
+              {{ transaction.type }}
+            </span>
+          </span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Amount:</span>
+          <span class="detail-value amount">{{ transaction.amount | number:'1.2-2' }} DH</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Status:</span>
+          <span class="detail-value">{{ transaction.status }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Created At:</span>
+          <span class="detail-value">{{ transaction.createdAt | date:'medium' }}</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Last Updated:</span>
+          <span class="detail-value">{{ transaction.updatedAt | date:'medium' }}</span>
+        </div>
+
+        <div *ngIf="transaction.beneficiaryAccountId" class="detail-item">
+          <span class="detail-label">Beneficiary Account:</span>
+          <span class="detail-value">#{{ transaction.beneficiaryAccountId }}</span>
+        </div>
+
+        <div *ngIf="transaction.justificationPath" class="detail-item">
+          <span class="detail-label">Document:</span>
+          <span class="detail-value">✅ Uploaded</span>
+        </div>
+      </div>
+
+      <div *ngIf="transaction.status === TransactionStatus.PENDING" class="action-section">
+        <div class="info-box info-pending">
+          <p><strong>⏳ Transaction Pending Approval</strong></p>
+          <p *ngIf="!transaction.justificationPath">
+            Please upload a justification document to complete your request.
+          </p>
+          <p *ngIf="transaction.justificationPath">
+            Your document has been uploaded and is awaiting review by our team.
+          </p>
+        </div>
+        <button
+          *ngIf="!transaction.justificationPath"
+          class="btn-upload"
+          (click)="uploadDocument()">
+          📤 Upload Document
+        </button>
+      </div>
+
+      <div *ngIf="transaction.status === TransactionStatus.COMPLETED" class="action-section">
+        <div class="info-box info-success">
+          <p><strong>✅ Transaction Completed Successfully</strong></p>
+          <p>This transaction has been processed and your account has been updated.</p>
+        </div>
+      </div>
+
+      <div *ngIf="transaction.status === TransactionStatus.REJECTED" class="action-section">
+        <div class="info-box info-error">
+          <p><strong>❌ Transaction Rejected</strong></p>
+          <p>This transaction was rejected by our team. No funds were transferred.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

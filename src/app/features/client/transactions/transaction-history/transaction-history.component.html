@@ -1,0 +1,77 @@
+<div class="history-container">
+  <div class="history-header">
+    <h1>Transaction History</h1>
+    <button class="btn-back" (click)="goBack()">← Back to Dashboard</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    Loading transactions...
+  </div>
+
+  <div *ngIf="!isLoading && transactions.length === 0" class="no-transactions">
+    <p>No transactions found</p>
+  </div>
+
+  <div *ngIf="!isLoading && transactions.length > 0" class="transactions-content">
+    <div class="table-container">
+      <table class="transactions-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Beneficiary</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let transaction of transactions">
+            <td>{{ transaction.createdAt | date:'short' }}</td>
+            <td>
+              <span class="type-badge type-{{ transaction.type.toLowerCase() }}">
+                {{ transaction.type }}
+              </span>
+            </td>
+            <td class="amount">{{ transaction.amount | number:'1.2-2' }} DH</td>
+            <td>
+              <span [class]="'status-badge ' + getStatusClass(transaction.status)">
+                {{ transaction.status }}
+              </span>
+            </td>
+            <td>
+              <span *ngIf="transaction.beneficiaryAccountId">
+                Account #{{ transaction.beneficiaryAccountId }}
+              </span>
+              <span *ngIf="!transaction.beneficiaryAccountId">-</span>
+            </td>
+            <td>
+              <button class="btn-view" (click)="viewDetails(transaction.id)">View</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <div class="pagination-info">
+        Showing {{ currentPage * pageSize + 1 }} to {{ (currentPage + 1) * pageSize > totalElements ? totalElements : (currentPage + 1) * pageSize }} of {{ totalElements }} transactions
+      </div>
+      <div class="pagination-controls">
+        <button
+          class="btn-page"
+          (click)="previousPage()"
+          [disabled]="currentPage === 0">
+          Previous
+        </button>
+        <span class="page-info">Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+        <button
+          class="btn-page"
+          (click)="nextPage()"
+          [disabled]="currentPage >= totalPages - 1">
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -4,6 +4,8 @@ import { DashboardComponent } from './features/client/dashboard/dashboard.compon
 import { DepositComponent } from './features/client/operations/deposit/deposit.component';
 import { WithdrawalComponent } from './features/client/operations/withdrawal/withdrawal.component';
 import { TransferComponent } from './features/client/operations/transfer/transfer.component';
+import { TransactionHistoryComponent } from './features/client/transactions/transaction-history/transaction-history.component';
+import { TransactionDetailsComponent } from './features/client/transactions/transaction-details/transaction-details.component';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { UserRole } from './core/models/user.model';
@@ -28,6 +30,16 @@ export const routes: Routes = [
   {
     path: 'client/operations/transfer',
     component: TransferComponent,
+    canActivate: [authGuard, roleGuard([UserRole.CLIENT])]
+  },
+  {
+    path: 'client/transactions',
+    component: TransactionHistoryComponent,
+    canActivate: [authGuard, roleGuard([UserRole.CLIENT])]
+  },
+  {
+    path: 'client/transactions/:id',
+    component: TransactionDetailsComponent,
     canActivate: [authGuard, roleGuard([UserRole.CLIENT])]
   },
   { path: '', redirectTo: '/login', pathMatch: 'full' }
