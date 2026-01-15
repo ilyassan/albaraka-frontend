@@ -1,0 +1,81 @@
+<div class="upload-container">
+  <div class="upload-header">
+    <h1>Upload Document</h1>
+    <button class="btn-back" (click)="goBack()">← Back to Transaction</button>
+  </div>
+
+  <div class="upload-content">
+    <div class="upload-card">
+      <div class="card-header">
+        <h2>Upload Justification Document</h2>
+        <p class="subtitle">Transaction #{{ transactionId }}</p>
+      </div>
+
+      <div class="info-box">
+        <p><strong>📋 Requirements:</strong></p>
+        <p>• Allowed formats: {{ allowedTypes.join(', ') }}</p>
+        <p>• Maximum file size: {{ maxSizeMB }}MB</p>
+        <p>• Please upload a clear document that justifies this transaction</p>
+      </div>
+
+      <div
+        class="drop-zone"
+        [class.dragging]="isDragging"
+        [class.has-file]="selectedFile"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+        *ngIf="!uploadSuccess">
+        <div *ngIf="!selectedFile" class="drop-zone-content">
+          <div class="upload-icon">📁</div>
+          <p class="drop-text">Drag & drop your file here</p>
+          <p class="or-text">or</p>
+          <label class="btn-select-file">
+            <input
+              type="file"
+              [accept]="'.pdf,.jpg,.jpeg,.png'"
+              (change)="onFileSelected($event)"
+              hidden>
+            Browse Files
+          </label>
+        </div>
+
+        <div *ngIf="selectedFile" class="file-preview">
+          <div class="file-icon">📄</div>
+          <div class="file-info">
+            <p class="file-name">{{ selectedFile.name }}</p>
+            <p class="file-size">{{ (selectedFile.size / 1024 / 1024).toFixed(2) }} MB</p>
+          </div>
+          <button class="btn-remove" (click)="removeFile()">✕</button>
+        </div>
+      </div>
+
+      <div *ngIf="uploadSuccess" class="success-message">
+        <div class="success-icon">✅</div>
+        <h3>Upload Successful!</h3>
+        <p>Your document has been uploaded successfully.</p>
+        <p>Redirecting to transaction details...</p>
+      </div>
+
+      <div *ngIf="isUploading" class="upload-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="uploadProgress"></div>
+        </div>
+        <p class="progress-text">Uploading... {{ uploadProgress }}%</p>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        <p>❌ {{ errorMessage }}</p>
+      </div>
+
+      <div class="action-buttons" *ngIf="!uploadSuccess">
+        <button
+          class="btn-upload"
+          [disabled]="!selectedFile || isUploading"
+          (click)="uploadFile()">
+          {{ isUploading ? 'Uploading...' : 'Upload Document' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
