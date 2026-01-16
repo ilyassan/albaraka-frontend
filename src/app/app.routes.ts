@@ -8,6 +8,7 @@ import { TransactionHistoryComponent } from './features/client/transactions/tran
 import { TransactionDetailsComponent } from './features/client/transactions/transaction-details/transaction-details.component';
 import { DocumentUploadComponent } from './features/client/documents/document-upload/document-upload.component';
 import { AgentDashboardComponent } from './features/agent/dashboard/dashboard.component';
+import { PendingOperationsComponent } from './features/agent/pending-operations/pending-operations.component';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { UserRole } from './core/models/user.model';
@@ -52,6 +53,11 @@ export const routes: Routes = [
   {
     path: 'agent/dashboard',
     component: AgentDashboardComponent,
+    canActivate: [authGuard, roleGuard([UserRole.AGENT_BANCAIRE])]
+  },
+  {
+    path: 'agent/pending-operations',
+    component: PendingOperationsComponent,
     canActivate: [authGuard, roleGuard([UserRole.AGENT_BANCAIRE])]
   },
   { path: '', redirectTo: '/login', pathMatch: 'full' }

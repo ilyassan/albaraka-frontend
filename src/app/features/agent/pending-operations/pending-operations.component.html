@@ -1,0 +1,73 @@
+<div class="operations-container">
+  <div class="operations-header">
+    <h1>Pending Operations</h1>
+    <button class="btn-back" (click)="goBack()">← Back to Dashboard</button>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading pending operations...</p>
+  </div>
+
+  <div *ngIf="!isLoading && pendingTransactions.length === 0" class="empty-state">
+    <div class="empty-icon">✅</div>
+    <h2>All caught up!</h2>
+    <p>There are no pending operations to review.</p>
+  </div>
+
+  <div *ngIf="!isLoading && pendingTransactions.length > 0" class="operations-list">
+    <div class="operations-count">
+      <p>{{ pendingTransactions.length }} pending operation(s) require your review</p>
+    </div>
+
+    <div class="operation-card" *ngFor="let transaction of pendingTransactions">
+      <div class="card-header">
+        <span class="transaction-type" [ngClass]="getTypeClass(transaction.type)">
+          {{ getTransactionTypeLabel(transaction.type) }}
+        </span>
+        <span class="transaction-date">{{ formatDate(transaction.createdAt) }}</span>
+      </div>
+
+      <div class="card-body">
+        <div class="info-row">
+          <span class="label">Transaction ID:</span>
+          <span class="value">#{{ transaction.id }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Amount:</span>
+          <span class="value amount">{{ formatAmount(transaction.amount) }}</span>
+        </div>
+        <div class="info-row" *ngIf="transaction.beneficiaryAccountId">
+          <span class="label">Beneficiary Account:</span>
+          <span class="value">{{ transaction.beneficiaryAccountId }}</span>
+        </div>
+        <div class="info-row" *ngIf="transaction.justificationPath">
+          <span class="label">Document:</span>
+          <span class="value document-attached">Document attached</span>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button
+          class="btn-approve"
+          [disabled]="processingId === transaction.id"
+          (click)="approveTransaction(transaction.id)">
+          {{ processingId === transaction.id ? 'Processing...' : 'Approve' }}
+        </button>
+        <button
+          class="btn-reject"
+          [disabled]="processingId === transaction.id"
+          (click)="rejectTransaction(transaction.id)">
+          {{ processingId === transaction.id ? 'Processing...' : 'Reject' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
