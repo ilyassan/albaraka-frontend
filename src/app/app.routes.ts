@@ -12,12 +12,15 @@ import { PendingOperationsComponent } from './features/agent/pending-operations/
 import { AdminDashboardComponent } from './features/admin/dashboard/dashboard.component';
 import { UserListComponent } from './features/admin/users/user-list/user-list.component';
 import { UserFormComponent } from './features/admin/users/user-form/user-form.component';
+import { NotFoundComponent } from './features/errors/not-found/not-found.component';
+import { UnauthorizedComponent } from './features/errors/unauthorized/unauthorized.component';
 import { authGuard } from './core/guards/auth.guard';
+import { loginGuard } from './core/guards/login.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { UserRole } from './core/models/user.model';
 
 export const routes: Routes = [
-  { path: 'login', component: LoginComponent },
+  { path: 'login', component: LoginComponent, canActivate: [loginGuard] },
   {
     path: 'client/dashboard',
     component: DashboardComponent,
@@ -83,5 +86,7 @@ export const routes: Routes = [
     component: UserFormComponent,
     canActivate: [authGuard, roleGuard([UserRole.ADMIN])]
   },
-  { path: '', redirectTo: '/login', pathMatch: 'full' }
+  { path: 'unauthorized', component: UnauthorizedComponent },
+  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: '**', component: NotFoundComponent }
 ];
