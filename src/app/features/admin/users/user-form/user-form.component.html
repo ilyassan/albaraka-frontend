@@ -1,0 +1,102 @@
+<div class="form-container">
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Edit User' : 'Create User' }}</h1>
+    <button class="btn-back" (click)="goBack()">← Back to Users</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading user data...</p>
+  </div>
+
+  <div *ngIf="!isLoading" class="form-card">
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <div *ngIf="errorMessage" class="alert alert-error">
+        {{ errorMessage }}
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input
+            type="text"
+            id="firstName"
+            formControlName="firstName"
+            placeholder="Enter first name"
+            [ngClass]="{'input-error': firstName?.invalid && firstName?.touched}">
+          <span class="error-text" *ngIf="firstName?.invalid && firstName?.touched">
+            <span *ngIf="firstName?.errors?.['required']">First name is required</span>
+            <span *ngIf="firstName?.errors?.['minlength']">Minimum 2 characters</span>
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input
+            type="text"
+            id="lastName"
+            formControlName="lastName"
+            placeholder="Enter last name"
+            [ngClass]="{'input-error': lastName?.invalid && lastName?.touched}">
+          <span class="error-text" *ngIf="lastName?.invalid && lastName?.touched">
+            <span *ngIf="lastName?.errors?.['required']">Last name is required</span>
+            <span *ngIf="lastName?.errors?.['minlength']">Minimum 2 characters</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="Enter email address"
+          [ngClass]="{'input-error': email?.invalid && email?.touched}">
+        <span class="error-text" *ngIf="email?.invalid && email?.touched">
+          <span *ngIf="email?.errors?.['required']">Email is required</span>
+          <span *ngIf="email?.errors?.['email']">Please enter a valid email</span>
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">
+          Password
+          <span class="optional-text" *ngIf="isEditMode">(Leave empty to keep current)</span>
+        </label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="{{ isEditMode ? 'Enter new password (optional)' : 'Enter password' }}"
+          [ngClass]="{'input-error': password?.invalid && password?.touched}">
+        <span class="error-text" *ngIf="password?.invalid && password?.touched">
+          <span *ngIf="password?.errors?.['required']">Password is required</span>
+          <span *ngIf="password?.errors?.['minlength']">Minimum 6 characters</span>
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Role</label>
+        <select
+          id="role"
+          formControlName="role"
+          [ngClass]="{'input-error': role?.invalid && role?.touched}">
+          <option *ngFor="let r of roles" [value]="r">{{ getRoleLabel(r) }}</option>
+        </select>
+        <span class="error-text" *ngIf="role?.invalid && role?.touched">
+          Role is required
+        </span>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="goBack()">Cancel</button>
+        <button
+          type="submit"
+          class="btn-submit"
+          [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Saving...' : (isEditMode ? 'Update User' : 'Create User') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

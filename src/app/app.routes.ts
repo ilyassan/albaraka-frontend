@@ -10,6 +10,8 @@ import { DocumentUploadComponent } from './features/client/documents/document-up
 import { AgentDashboardComponent } from './features/agent/dashboard/dashboard.component';
 import { PendingOperationsComponent } from './features/agent/pending-operations/pending-operations.component';
 import { AdminDashboardComponent } from './features/admin/dashboard/dashboard.component';
+import { UserListComponent } from './features/admin/users/user-list/user-list.component';
+import { UserFormComponent } from './features/admin/users/user-form/user-form.component';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { UserRole } from './core/models/user.model';
@@ -64,6 +66,21 @@ export const routes: Routes = [
   {
     path: 'admin/dashboard',
     component: AdminDashboardComponent,
+    canActivate: [authGuard, roleGuard([UserRole.ADMIN])]
+  },
+  {
+    path: 'admin/users',
+    component: UserListComponent,
+    canActivate: [authGuard, roleGuard([UserRole.ADMIN])]
+  },
+  {
+    path: 'admin/users/create',
+    component: UserFormComponent,
+    canActivate: [authGuard, roleGuard([UserRole.ADMIN])]
+  },
+  {
+    path: 'admin/users/edit/:id',
+    component: UserFormComponent,
     canActivate: [authGuard, roleGuard([UserRole.ADMIN])]
   },
   { path: '', redirectTo: '/login', pathMatch: 'full' }
