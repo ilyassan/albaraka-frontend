@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { TransactionService } from '../../../core/services/transaction.service';
+import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
 import { User } from '../../../core/models/user.model';
 import { TransactionResponse } from '../../../core/models/transaction.model';
 
 @Component({
   selector: 'app-agent-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NavbarComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })

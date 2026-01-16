@@ -4,13 +4,14 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { AccountService } from '../../../core/services/account.service';
 import { BalanceDisplayComponent } from '../../../shared/components/balance-display/balance-display.component';
+import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
 import { User } from '../../../core/models/user.model';
 import { AccountResponse } from '../../../core/models/account.model';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, BalanceDisplayComponent],
+  imports: [CommonModule, BalanceDisplayComponent, NavbarComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })

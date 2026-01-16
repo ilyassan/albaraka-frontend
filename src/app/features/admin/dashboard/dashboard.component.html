@@ -1,14 +1,5 @@
+<app-navbar></app-navbar>
 <div class="dashboard-container">
-  <header class="dashboard-header">
-    <div class="header-content">
-      <h1>Admin Dashboard</h1>
-      <div class="user-info">
-        <span class="user-name">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</span>
-        <button class="btn-logout" (click)="logout()">Logout</button>
-      </div>
-    </div>
-  </header>
-
   <main class="dashboard-main">
     <section class="welcome-section">
       <h2>Welcome, {{ currentUser?.firstName }}!</h2>

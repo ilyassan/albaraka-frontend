@@ -1,0 +1,37 @@
+<nav class="navbar" [style.background-color]="getHeaderColor()">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <span class="brand-logo">🏦</span>
+      <span class="brand-name">Al Baraka Digital</span>
+    </div>
+
+    <button class="menu-toggle" (click)="toggleMenu()">
+      <span class="menu-icon">{{ isMenuOpen ? '✕' : '☰' }}</span>
+    </button>
+
+    <div class="navbar-menu" [class.open]="isMenuOpen">
+      <div class="nav-links">
+        <a
+          *ngFor="let link of navLinks"
+          [routerLink]="link.path"
+          routerLinkActive="active"
+          class="nav-link"
+          (click)="closeMenu()">
+          <span class="nav-icon">{{ link.icon }}</span>
+          <span class="nav-label">{{ link.label }}</span>
+        </a>
+      </div>
+
+      <div class="navbar-right">
+        <div class="user-info">
+          <span class="user-name">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</span>
+          <span class="user-role">{{ getRoleLabel() }}</span>
+        </div>
+        <button class="btn-logout" (click)="logout()">
+          <span class="logout-icon">🚪</span>
+          <span class="logout-text">Logout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
