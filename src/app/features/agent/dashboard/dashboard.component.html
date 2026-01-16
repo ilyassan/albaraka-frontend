@@ -1,0 +1,42 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>Agent Dashboard</h1>
+      <div class="user-info">
+        <span class="user-name">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</span>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="welcome-section">
+      <h2>Welcome, {{ currentUser?.firstName }}!</h2>
+      <p>Manage pending transactions and client operations from your dashboard.</p>
+    </section>
+
+    <section class="stats-section">
+      <div class="stat-card pending">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-content">
+          <h3>{{ pendingCount }}</h3>
+          <p>Pending Operations</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-actions">
+      <h2>Quick Actions</h2>
+      <div class="action-grid">
+        <button class="action-card" (click)="viewPendingOperations()">
+          <div class="action-icon">📋</div>
+          <div class="action-content">
+            <h3>Pending Operations</h3>
+            <p>Review and process pending transactions</p>
+          </div>
+          <div class="action-badge" *ngIf="pendingCount > 0">{{ pendingCount }}</div>
+        </button>
+      </div>
+    </section>
+  </main>
+</div>
