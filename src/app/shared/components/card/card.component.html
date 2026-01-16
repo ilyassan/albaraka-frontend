@@ -1,0 +1,9 @@
+<div class="card" [ngClass]="{'hoverable': hoverable}">
+  <div class="card-header" *ngIf="title">
+    <h3 class="card-title">{{ title }}</h3>
+    <p class="card-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+  </div>
+  <div class="card-body" [ngClass]="'padding-' + padding">
+    <ng-content></ng-content>
+  </div>
+</div>

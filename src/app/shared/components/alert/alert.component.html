@@ -1,0 +1,5 @@
+<div class="alert" [ngClass]="type" *ngIf="message">
+  <span class="alert-icon">{{ getIcon() }}</span>
+  <span class="alert-message">{{ message }}</span>
+  <button *ngIf="dismissible" class="alert-close" (click)="dismiss()">✕</button>
+</div>
